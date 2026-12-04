@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --font-ui: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #02050b;
+  color: #edf2f7;
+  font-family: var(--font-ui);
+  overflow-x: hidden;
+}
+
+.font-hud-mono {
+  font-family: var(--font-mono);
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.hud-spin-cw {
+  animation: spinSlow 28s linear infinite;
+}
+
+.hud-spin-ccw {
+  animation: spinReverse 20s linear infinite;
+}

@@ -1,0 +1,59 @@
+{
+  "name": "indhu-ai-assistant",
+  "version": "0.1.0",
+  "description": "INDHU — Cosmic Peacock HUD AI Assistant & Windows Control Unit",
+  "author": "Hariharan",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "desktop": "node electron/launcher.js",
+    "dist:dir": "next build && electron-builder --win --dir",
+    "dist:win": "next build && electron-builder --win",
+    "lint": "eslint ."
+  },
+  "build": {
+    "appId": "com.indhu.ai.assistant",
+    "productName": "INDHU",
+    "asar": false,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      ".next/**/*",
+      "public/**/*",
+      "package.json",
+      "next.config.mjs",
+      "!node_modules/.cache/**"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        "dir"
+      ]
+    }
+  },
+  "dependencies": {
+    "@google/genai": "^3.5.0",
+    "lucide-react": "^0.511.0",
+    "msedge-tts": "^2.1.1",
+    "next": "^15.3.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.184.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.7",
+    "@types/node": "^22.15.21",
+    "@types/react": "^19.1.5",
+    "@types/react-dom": "^19.1.5",
+    "@types/three": "^0.184.0",
+    "electron": "^41.2.0",
+    "electron-builder": "^26.8.1",
+    "tailwindcss": "^4.1.7",
+    "typescript": "^5.8.3"
+  }
+}
